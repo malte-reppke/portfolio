@@ -65,24 +65,24 @@ const DEFAULT_CARD_ORDER = [
 
 const CARD_META = {
   "ai-products": {
-    shortName: "AI & Datenprodukte",
-    title: "Verlässliche Datenprodukte & praxisnahe AI-Lösungen",
+    shortName: "AI Produkte",
+    title: "Datenprodukte & AI-Lösungen, die im Alltag helfen",
   },
   "agile-team": {
-    shortName: "Agile Teams",
+    shortName: "Agile",
     title: "Gemeinsam im Team & agil zum Ziel",
   },
   pipelines: {
-    shortName: "Pipelines",
-    title: "Saubere Struktur statt Fragilität",
+    shortName: "Automatisierung",
+    title: "Klare Abläufe & saubere Automatisierung",
   },
   "end-to-end": {
-    shortName: "End-to-End",
-    title: "Von Datenpipelines & Modellen bis in produktive Systeme",
+    shortName: "End2End",
+    title: "Vom Datenmodell bis in den produktiven Betrieb",
   },
 };
 
-/* Farbvarianten ausschließlich für die aktive Leading Card (blauer Farbraum) */
+/* Farbvarianten ausschließlich für die aktive Leading Card */
 const CARD_GRADIENT_TINTS = {
   none: {
     id: "none",
@@ -90,37 +90,37 @@ const CARD_GRADIENT_TINTS = {
     prompt: "Setze die Farbe der Leading Card auf Weiß zurück.",
     style: null,
   },
-  cobalt: {
-    id: "cobalt",
-    label: "Silk Cobalt",
-    prompt: "Färbe die Leading Card in seidiges Cobalt ein.",
+  liquid: {
+    id: "liquid",
+    label: "Liquid",
+    prompt: "Färbe die Leading Card im Liquid-Stil ein.",
     style: {
-      backgroundColor: "#F2F7FF",
+      backgroundColor: "#EEF6FF",
       backgroundImage:
-        "linear-gradient(140deg, rgba(248,251,255,0.98) 0%, rgba(219,234,254,0.84) 55%, rgba(165,204,252,0.52) 100%)",
+        "radial-gradient(circle at 15% 15%, rgba(255,255,255,0.96) 0%, rgba(219,234,254,0.85) 45%, rgba(147,197,253,0.58) 100%)",
       borderColor: "rgba(37, 99, 235, 0.38)",
-    },
-  },
-  sapphire: {
-    id: "sapphire",
-    label: "Silk Sapphire",
-    prompt: "Färbe die Leading Card in seidiges Saphirblau ein.",
-    style: {
-      backgroundColor: "#EFF6FF",
-      backgroundImage:
-        "linear-gradient(140deg, rgba(247,251,255,0.98) 0%, rgba(191,219,254,0.82) 55%, rgba(125,180,252,0.52) 100%)",
-      borderColor: "rgba(29, 78, 216, 0.38)",
     },
   },
   silk: {
     id: "silk",
-    label: "Silk Ice",
-    prompt: "Färbe die Leading Card in hellen Eisblau-Schimmer ein.",
+    label: "Silk",
+    prompt: "Färbe die Leading Card im Silk-Stil ein.",
     style: {
-      backgroundColor: "#F0F9FF",
+      backgroundColor: "#F4F6FA",
       backgroundImage:
-        "linear-gradient(135deg, rgba(248,252,255,0.98) 0%, rgba(224,242,254,0.84) 52%, rgba(186,230,253,0.62) 100%)",
-      borderColor: "rgba(2, 132, 199, 0.35)",
+        "linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(226,232,240,0.86) 52%, rgba(203,213,225,0.68) 100%)",
+      borderColor: "rgba(100, 116, 139, 0.36)",
+    },
+  },
+  gradient: {
+    id: "gradient",
+    label: "Gradient",
+    prompt: "Färbe die Leading Card mit einem leicht lila Gradient ein.",
+    style: {
+      backgroundColor: "#F6F3FF",
+      backgroundImage:
+        "linear-gradient(140deg, rgba(250,248,255,0.98) 0%, rgba(237,233,254,0.86) 52%, rgba(216,180,254,0.52) 100%)",
+      borderColor: "rgba(124, 58, 237, 0.36)",
     },
   },
 };
@@ -128,19 +128,19 @@ const CARD_GRADIENT_TINTS = {
 const AGENT_PRESETS = [
   {
     id: "ai-first",
-    buttonLabel: "AI & Produkte zuerst",
-    prompt: "Setze AI & Datenprodukte als Leading Card an Position 1.",
+    buttonLabel: "AI Produkte zuerst",
+    prompt: "Setze AI Produkte als Leading Card an Position 1.",
     order: ["ai-products", "agile-team", "pipelines", "end-to-end"],
     steps: [
       "Lese Design-Graphen aus #motivation (4 Motivation-Cards)",
-      "Leading Card -> AI & Datenprodukte (ohne automatischen Farbwechsel)",
+      "Leading Card -> AI Produkte (ohne automatischen Farbwechsel)",
       "Untere Karte über volle Breite im Grid synchronisiert",
     ],
   },
   {
     id: "team-first",
-    buttonLabel: "Team & Agile zuerst",
-    prompt: "Stelle Agile Entwicklung als Leading Card an Position 1.",
+    buttonLabel: "Agile zuerst",
+    prompt: "Stelle Agile als Leading Card an Position 1.",
     order: ["agile-team", "ai-products", "pipelines", "end-to-end"],
     steps: [
       "Verschiebe 'Gemeinsam im Team & agil zum Ziel' als Leading Card an Position 1",
@@ -150,22 +150,22 @@ const AGENT_PRESETS = [
   },
   {
     id: "pipelines-first",
-    buttonLabel: "Pipelines zuerst",
-    prompt: "Setze skalierbare Pipelines als Leading Card an Position 1.",
+    buttonLabel: "Automatisierung zuerst",
+    prompt: "Setze Automatisierung als Leading Card an Position 1.",
     order: ["pipelines", "ai-products", "agile-team", "end-to-end"],
     steps: [
-      "Verschiebe 'Saubere Struktur statt Fragilität' als Leading Card an Position 1",
+      "Verschiebe 'Klare Abläufe & saubere Automatisierung' als Leading Card an Position 1",
       "Ordne verbleibende Karten im 12-Spalten-Grid an",
       "Aktuelle Leading-Card-Farbe bleibt unverändert erhalten",
     ],
   },
   {
     id: "end-to-end-first",
-    buttonLabel: "End-to-End zuerst",
-    prompt: "Hebe die End-to-End-Karte als Leading Card an Position 1 hervor.",
+    buttonLabel: "End2End zuerst",
+    prompt: "Hebe die End2End-Karte als Leading Card an Position 1 hervor.",
     order: ["end-to-end", "ai-products", "agile-team", "pipelines"],
     steps: [
-      "Setze 'Von Datenpipelines & Modellen bis in produktive Systeme' als Leading Card",
+      "Setze 'Vom Datenmodell bis in den produktiven Betrieb' als Leading Card",
       "Untere Karte über volle Breite ausgerichtet",
       "Aktuelle Leading-Card-Farbe bleibt unverändert erhalten",
     ],
@@ -913,7 +913,7 @@ const HeroAvatarSpeechMark = ({
   );
 };
 
-/* MACOS OPENCODE AI AGENT TERMINAL */
+/* MACOS CODING AGENT TERMINAL */
 const OpenCodeMacAgentCard = ({
   cardOrder,
   onChangeOrder,
@@ -1056,8 +1056,7 @@ const OpenCodeMacAgentCard = ({
   };
 
   const runTintPill = (tintObj) => {
-    const leadingName =
-      CARD_META[cardOrder[0]]?.shortName || "AI & Datenprodukte";
+    const leadingName = CARD_META[cardOrder[0]]?.shortName || "AI Produkte";
 
     triggerPillCommand({
       pillLabel: tintObj.label,
@@ -1116,13 +1115,9 @@ const OpenCodeMacAgentCard = ({
           <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F] shrink-0" />
           <span className="ml-2 inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-white/80 truncate">
             <Terminal className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-            <span className="truncate">opencode · leading-card</span>
+            <span className="truncate">codingAgent</span>
           </span>
         </div>
-
-        <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 shrink-0">
-          Leading Card
-        </span>
       </div>
 
       <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between space-y-5 font-mono">
@@ -1130,15 +1125,14 @@ const OpenCodeMacAgentCard = ({
           <div className="min-h-[78px] flex items-start gap-3 rounded-2xl bg-white/5 border border-white/10 p-3.5">
             <img
               src={avatarLogo}
-              alt="Malte Reppke Avatar als User"
+              alt="Design Agent Avatar"
               className="w-8 h-8 rounded-full object-cover object-top border border-white/25 shrink-0 mt-0.5"
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-cyan-300">
-                  User · Malte
+                  Design Agent
                 </span>
-                <span className="text-[10px] text-white/45">leading-card</span>
               </div>
               {hasChosenCommand && activePrompt ? (
                 <p
@@ -5598,7 +5592,7 @@ export default function App() {
                       reducedMotion={reducedMotion}
                     >
                       <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#71717A]">
-                        Datenprodukte &amp; AI Engineering
+                        AI Produkte
                       </span>
                     </TextReveal>
 
@@ -5608,7 +5602,7 @@ export default function App() {
                       reducedMotion={reducedMotion}
                     >
                       <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-[-0.035em] leading-[1.15] text-[#0B0B0C]">
-                        Verlässliche Datenprodukte &amp; praxisnahe AI-Lösungen
+                        Datenprodukte &amp; AI-Lösungen, die im Alltag helfen
                       </h2>
                     </TextReveal>
 
@@ -5618,10 +5612,10 @@ export default function App() {
                       reducedMotion={reducedMotion}
                     >
                       <p className="mt-4 text-sm sm:text-base text-[#52525B] leading-relaxed">
-                        Mich motiviert es, aus komplexen Datenlandschaften
-                        verlässliche Datenprodukte, skalierbare Pipelines und
-                        praxistaugliche AI-Systeme zu bauen, die Fachbereiche
-                        und automatisierte Prozesse im Alltag messbar stärken.
+                        Mich reizt es, aus komplexen Datenlandschaften stabile
+                        Datenprodukte und praxistaugliche AI-Lösungen zu bauen –
+                        keine theoretischen Spielereien, sondern Werkzeuge, die
+                        Teams im Alltag spürbar entlasten.
                       </p>
                     </TextReveal>
                   </div>
@@ -5680,7 +5674,7 @@ export default function App() {
                       reducedMotion={reducedMotion}
                     >
                       <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#71717A]">
-                        Agile Entwicklung
+                        Agile
                       </span>
                     </TextReveal>
 
@@ -5700,9 +5694,10 @@ export default function App() {
                       reducedMotion={reducedMotion}
                     >
                       <p className="mt-4 text-sm sm:text-base text-[#52525B] leading-relaxed">
-                        Mir macht die Arbeit und das Enablement im Team großen
-                        Spaß. Ich arbeite gerne agil und habe alle Lösungen
-                        gemeinsam in agilen Teams entwickelt und implementiert.
+                        Die besten Ergebnisse entstehen im direkten Austausch.
+                        Ich arbeite gerne agil, teile Wissen offen im Team und
+                        habe bisher jede Lösung gemeinsam mit Fachbereich und
+                        Entwicklung Schritt für Schritt ins Ziel gebracht.
                       </p>
                     </TextReveal>
                   </div>
@@ -5761,7 +5756,7 @@ export default function App() {
                       reducedMotion={reducedMotion}
                     >
                       <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#71717A]">
-                        Skalierbare Pipelines
+                        Automatisierung
                       </span>
                     </TextReveal>
 
@@ -5771,7 +5766,7 @@ export default function App() {
                       reducedMotion={reducedMotion}
                     >
                       <h3 className="mt-3 text-2xl sm:text-3xl font-bold tracking-[-0.035em] leading-[1.15] text-[#0B0B0C]">
-                        Saubere Struktur statt Fragilität
+                        Klare Abläufe &amp; saubere Automatisierung
                       </h3>
                     </TextReveal>
 
@@ -5781,10 +5776,10 @@ export default function App() {
                       reducedMotion={reducedMotion}
                     >
                       <p className="mt-4 text-sm sm:text-base text-[#52525B] leading-relaxed">
-                        Gute Systeme sind nachvollziehbar, testbar und
-                        automatisiert. Klare Schnittstellen und reproduzierbare
-                        Pipelines schaffen Vertrauen – von der Kundenselektion
-                        bis zur AI-fähigen Aufbereitung.
+                        Wiederkehrende Handarbeit bremst aus und macht anfällig
+                        für Fehler. Deshalb automatisiere ich Datenstrecken,
+                        Tests und Deployments so sauber, dass Pipelines
+                        reproduzierbar laufen und Raum für neue Ideen bleibt.
                       </p>
                     </TextReveal>
                   </div>
@@ -5842,7 +5837,7 @@ export default function App() {
                     reducedMotion={reducedMotion}
                   >
                     <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#71717A]">
-                      End-to-End-Perspektive
+                      End2End
                     </span>
                   </TextReveal>
 
@@ -5852,8 +5847,7 @@ export default function App() {
                     reducedMotion={reducedMotion}
                   >
                     <h3 className="mt-3 text-2xl sm:text-3xl font-bold tracking-[-0.035em] leading-[1.15] text-[#0B0B0C]">
-                      Von Datenpipelines &amp; Modellen bis in produktive
-                      Systeme
+                      Vom Datenmodell bis in den produktiven Betrieb
                     </h3>
                   </TextReveal>
 
@@ -5863,10 +5857,10 @@ export default function App() {
                     reducedMotion={reducedMotion}
                   >
                     <p className="mt-4 text-sm sm:text-base text-[#52525B] leading-relaxed">
-                      Der Bogen von Datenprodukten, Data Engineering und
-                      Services bis hin zu produktiven AI-Anwendungen und
-                      analytischen Workflows sorgt dafür, dass Systeme
-                      verlässlich und nachvollziehbar im Unternehmen laufen.
+                      Ich denke Themen gerne von Anfang bis Ende mit – von der
+                      ersten Datenquelle über APIs und Pipelines bis zur
+                      fertigen Anwendung. So greift alles sauber ineinander und
+                      landet verlässlich im produktiven Betrieb.
                     </p>
                   </TextReveal>
                 </div>
@@ -6173,29 +6167,30 @@ export default function App() {
                   transform: `translate3d(0, ${expContentShiftY}px, 0) scale(${expContentScale})`,
                 }
           }
-          className={`max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 ${
-            isMobileView
-              ? ""
-              : "transition-[transform,opacity] duration-150 ease-out will-change-transform"
-          }`}
+          className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 will-change-transform"
         >
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-10 sm:mb-14">
-            <HeadlineFlow
-              kicker="Tech Stack"
-              title="Stationen & Kernkompetenzen"
-              titleClassName="mt-2 text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-[#0B0B0C]"
-              as="h2"
-              reducedMotion={reducedMotion}
-            />
+          <div className="mb-12 sm:mb-14">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <HeadlineFlow
+                kicker="CV & Tech Stack"
+                title="Stationen & Kernkompetenzen"
+                titleClassName="mt-2 text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-[#0B0B0C]"
+                as="h2"
+                reducedMotion={reducedMotion}
+                skipAnimation={isMobileView}
+              />
 
-            <CvSectionAvatarTrigger
-              onOpen={() => setCvModalOpen(true)}
-              reducedMotion={reducedMotion}
-            />
+              <div className="flex items-center gap-3 self-start sm:self-auto">
+                <CvSectionAvatarTrigger
+                  onOpen={() => setCvModalOpen(true)}
+                  reducedMotion={reducedMotion}
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <div className="lg:col-span-7 rounded-[28px] bg-white border border-[#E4E4E7] p-5 sm:p-8 shadow-2xs space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-7 space-y-4">
               {COMPANY_GROUPS.map((group) => (
                 <CollapsibleCompanyCard
                   key={group.id}
@@ -6208,44 +6203,67 @@ export default function App() {
               ))}
             </div>
 
-            <div className="lg:col-span-5 rounded-[28px] bg-[#E8F1FD] border border-[#C8DDF8] p-6 sm:p-8 shadow-2xs space-y-6">
-              <div>
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#71717A] mb-3">
-                  <Terminal className="w-3.5 h-3.5 text-[#0B0B0C]" />
-                  <span>Werkzeugkasten</span>
-                </div>
+            <div className="lg:col-span-5">
+              <RevealBlock
+                delay={30}
+                reducedMotion={reducedMotion}
+                skipAnimation={isMobileView}
+              >
+                <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E4E4E7] space-y-6 shadow-2xs">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#71717A]">
+                        Kernkompetenzen
+                      </span>
+                      <span className="text-[11px] font-medium text-[#71717A]">
+                        Hover / Klick für Details
+                      </span>
+                    </div>
 
-                <SkillChainList
-                  skills={CORE_SKILL_PILLS}
-                  reducedMotion={reducedMotion}
-                  tileGrid
-                />
-              </div>
+                    <SkillChainList
+                      skills={CORE_SKILL_PILLS}
+                      reducedMotion={reducedMotion}
+                      tileGrid
+                    />
+                  </div>
 
-              <div className="pt-6 border-t border-[#C8DDF8] space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#71717A]">
-                  <GraduationCap className="w-4 h-4 text-[#0B0B0C]" />
-                  <span>Studium &amp; akademischer Hintergrund</span>
-                </div>
+                  <div className="pt-6 border-t border-[#E4E4E7] space-y-4">
+                    <div className="flex items-start gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] flex items-center justify-center shrink-0 mt-0.5">
+                        <GraduationCap className="w-4 h-4 text-[#0B0B0C]" />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#71717A]">
+                          Master-Studium · Ab 01.09.2026
+                        </span>
+                        <h3 className="text-sm font-bold text-[#0B0B0C] mt-0.5">
+                          M. Sc. AI und Business Analytics
+                        </h3>
+                        <p className="text-xs text-[#71717A] mt-0.5">
+                          FOM · Berufsbegleitend
+                        </p>
+                      </div>
+                    </div>
 
-                <div className="rounded-2xl bg-white border border-[#E4E4E7] p-4 shadow-2xs space-y-1">
-                  <p className="text-sm font-bold text-[#0B0B0C]">
-                    M. Sc. AI und Business Analytics
-                  </p>
-                  <p className="text-xs text-[#71717A]">
-                    FOM · Berufsbegleitend seit 01.09.2026
-                  </p>
+                    <div className="flex items-start gap-3 pt-3 border-t border-[#F4F4F5]">
+                      <div className="w-9 h-9 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] flex items-center justify-center shrink-0 mt-0.5">
+                        <GraduationCap className="w-4 h-4 text-[#71717A]" />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#71717A]">
+                          Bachelor-Studium · Note 1,9
+                        </span>
+                        <h3 className="text-sm font-bold text-[#0B0B0C] mt-0.5">
+                          B. Sc. Wirtschaftsinformatik
+                        </h3>
+                        <p className="text-xs text-[#71717A] mt-0.5">
+                          FOM Düsseldorf · Fokus Daten &amp; BI
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-
-                <div className="rounded-2xl bg-white border border-[#E4E4E7] p-4 shadow-2xs space-y-1">
-                  <p className="text-sm font-bold text-[#0B0B0C]">
-                    B. Sc. Wirtschaftsinformatik (1,9)
-                  </p>
-                  <p className="text-xs text-[#71717A]">
-                    FOM Düsseldorf · Schwerpunkt Data Science
-                  </p>
-                </div>
-              </div>
+              </RevealBlock>
             </div>
           </div>
         </div>
@@ -6263,22 +6281,29 @@ export default function App() {
         isMobileView={isMobileView}
       />
 
-      {/* FLOATING BOTTOM-RIGHT ANCHOR PILL */}
+      {/* BOTTOM FLOATING PILL */}
       <div
-        className={`fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 transition-all duration-150 ${
-          anchorVisible
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 translate-y-3 pointer-events-none"
+        className={`fixed bottom-4 sm:bottom-6 inset-x-0 z-40 px-4 flex justify-center pointer-events-none ${
+          reducedMotion
+            ? anchorVisible
+              ? "opacity-100"
+              : "opacity-0"
+            : `transition-all duration-180 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                anchorVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-3"
+              }`
         }`}
       >
         <button
           type="button"
           onClick={handleNextPill}
           aria-label={activeSectionObj.nextTitle}
-          className="flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#1C1C1E] hover:bg-[#2C2C2E] text-white text-xs sm:text-sm font-semibold shadow-lg transition-all duration-150 cursor-pointer"
+          className="pointer-events-auto inline-flex items-center justify-center h-11 px-5 rounded-full bg-white/95 backdrop-blur-md border border-[#E4E4E7] shadow-lg shadow-black/[0.08] hover:border-[#0B0B0C] hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-150 cursor-pointer"
         >
-          <Layers className="w-4 h-4 text-white/75" />
-          <span>{activeSectionObj.nextTitle}</span>
+          <span className="text-xs sm:text-[13px] font-bold tracking-[-0.01em] text-[#0B0B0C] whitespace-nowrap">
+            {activeSectionObj.nextTitle}
+          </span>
         </button>
       </div>
     </div>
